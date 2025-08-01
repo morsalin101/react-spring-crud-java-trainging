@@ -38,7 +38,7 @@ export default function EmployeeList() {
           {emps.map(e => (
             <tr key={e.id} className="border-t">
               <td className="px-4 py-2">{e.id}</td>
-              <td className="px-4 py-2">{e.name}</td>
+              <td className="px-4 py-2">{e.username}</td>
               <td className="px-4 py-2">{e.email}</td>
               <td className="px-4 py-2 space-x-2">
                 <Link

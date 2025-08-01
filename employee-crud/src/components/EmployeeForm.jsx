@@ -3,7 +3,7 @@ import { addEmployee, updateEmployee, fetchEmployees } from '../api/employeeServ
 import { useNavigate, useParams } from 'react-router-dom';
 
 export default function EmployeeForm() {
-  const [emp, setEmp] = useState({ name: '', email: '' });
+  const [emp, setEmp] = useState({ username: '', email: '' });
   const navigate = useNavigate();
   const { id } = useParams();
 
@@ -12,7 +12,7 @@ export default function EmployeeForm() {
       // load single employee by filtering cached list
       fetchEmployees().then(list => {
         const found = list.find(e => e.id === +id);
-        if (found) setEmp({ name: found.name, email: found.email });
+        if (found) setEmp({ username: found.username, email: found.email });
       });
     }
   }, [id]);
@@ -34,10 +34,10 @@ export default function EmployeeForm() {
       </h2>
       <form onSubmit={onSubmit} className="space-y-4">
         <div>
-          <label className="block mb-1">Name</label>
+          <label className="block mb-1">Username</label>
           <input
-            name="name"
-            value={emp.name}
+            name="username"
+            value={emp.username}
             onChange={onChange}
             className="w-full border px-3 py-2 rounded focus:outline-none focus:ring"
             required

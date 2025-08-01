@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const BASE = 'http://localhost:8080/api/v1';
+const BASE = 'http://localhost:8088/api/v1';
 
 export const fetchEmployees = () =>
   axios.get(`${BASE}/allEmployees`).then(res => res.data);
